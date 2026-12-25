@@ -12,6 +12,7 @@ const AboutPage = () => {
       <button
         type="button"
         onClick={() => setShowDetails((show) => !show)}
+        style={{ border: '1px solid currentColor', padding: '0.25rem 0.5rem', background: 'transparent', cursor: 'pointer' }}
       >
         {showDetails ? 'Hide details' : 'Show details'}
       </button>

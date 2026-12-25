@@ -11,3 +11,7 @@ test("the about page has a details toggle that starts hidden", () => {
   assert.match(source, /c-dash shows crypto symbols, configs and strategies\./);
   assert.match(source, /showDetails\s*&&/);
 });
+
+test("the details toggle button has a visible border", () => {
+  assert.match(source, /border:\s*'1px solid/);
+});
