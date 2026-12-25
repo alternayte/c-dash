@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { User } from '../../interfaces'
 import { sampleUserData } from '../../utils/sample-data'
 import { filterUsersByName } from '../../utils/filter-users'
+import { usersToCsv } from '../../utils/users-csv'
 import Layout from '../../components/Layout'
 import List from '../../components/List'
 
@@ -14,6 +15,7 @@ type Props = {
 
 const WithStaticProps = ({ items }: Props) => {
   const [filter, setFilter] = useState('')
+  const [showCsv, setShowCsv] = useState(false)
   const filteredItems = filterUsersByName(items, filter)
 
   return (
@@ -34,6 +36,19 @@ const WithStaticProps = ({ items }: Props) => {
         <button type="button" onClick={() => setFilter('')}>
           Clear filter
         </button>
+      </div>
+      <div>
+        <button type="button" onClick={() => setShowCsv(true)}>
+          Show as CSV
+        </button>
+        {showCsv && (
+          <textarea
+            readOnly
+            aria-label="Users CSV"
+            value={usersToCsv(filteredItems)}
+            rows={Math.max(2, filteredItems.length + 1)}
+          />
+        )}
       </div>
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
