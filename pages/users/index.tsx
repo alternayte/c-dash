@@ -31,10 +31,17 @@ const WithStaticProps = ({ items }: Props) => {
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
         />
-        <button type="button" onClick={() => setFilter('')}>
+        <button
+          type="button"
+          onClick={() => setFilter('')}
+          style={{ border: '1px solid currentColor', padding: '0.25rem 0.5rem' }}
+        >
           Clear filter
         </button>
       </div>
+      <p>
+        Showing {filteredItems.length} of {items.length} users
+      </p>
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
       ) : (
