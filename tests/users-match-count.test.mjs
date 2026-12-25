@@ -14,13 +14,16 @@ test("the users page shows how many users match the filter", () => {
   );
 });
 
-test("the Filter by name field has a visible border", () => {
+test("the Filter by name field has a 2px blue border", () => {
   assert.match(
     source,
-    /id="filter-by-name"[\s\S]*?border:\s*'1px solid currentColor'/
+    /<input[\s\S]*?id="filter-by-name"[\s\S]*?style=\{\{ border: '2px solid blue'/
   );
 });
 
-test("the Clear filter button has a visible border", () => {
-  assert.match(source, /border:\s*'1px solid currentColor'/);
+test("the Clear filter button has a 2px blue border", () => {
+  assert.match(
+    source,
+    /<button[\s\S]*?style=\{\{ border: '2px solid blue'[\s\S]*?>\s*Clear filter/
+  );
 });

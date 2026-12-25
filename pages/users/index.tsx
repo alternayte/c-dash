@@ -30,12 +30,12 @@ const WithStaticProps = ({ items }: Props) => {
           type="text"
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
-          style={{ border: '1px solid currentColor', padding: '0.25rem 0.5rem' }}
+          style={{ border: '2px solid blue', padding: '0.25rem 0.5rem' }}
         />
         <button
           type="button"
           onClick={() => setFilter('')}
-          style={{ border: '1px solid currentColor', padding: '0.25rem 0.5rem' }}
+          style={{ border: '2px solid blue', padding: '0.25rem 0.5rem' }}
         >
           Clear filter
         </button>
