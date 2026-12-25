@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { GetStaticProps } from 'next'
 import Link from 'next/link'
 
 import { User } from '../../interfaces'
 import { sampleUserData } from '../../utils/sample-data'
+import { filterUsersByName } from '../../utils/filter-users'
 import Layout from '../../components/Layout'
 import List from '../../components/List'
 
@@ -10,21 +12,42 @@ type Props = {
   items: User[]
 }
 
-const WithStaticProps = ({ items }: Props) => (
-  <Layout title="Users List | Next.js + TypeScript Example">
-    <h1>Users List</h1>
-    <p>
-      Example fetching data from inside <code>getStaticProps()</code>.
-    </p>
-    <p>You are currently on: /users</p>
-    <List items={items} />
-    <p>
-      <Link href="/">
-        <a>Go home</a>
-      </Link>
-    </p>
-  </Layout>
-)
+const WithStaticProps = ({ items }: Props) => {
+  const [filter, setFilter] = useState('')
+  const filteredItems = filterUsersByName(items, filter)
+
+  return (
+    <Layout title="Users List | Next.js + TypeScript Example">
+      <h1>Users List</h1>
+      <p>
+        Example fetching data from inside <code>getStaticProps()</code>.
+      </p>
+      <p>You are currently on: /users</p>
+      <div>
+        <label htmlFor="filter-by-name">Filter by name</label>
+        <input
+          id="filter-by-name"
+          type="text"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+        />
+        <button type="button" onClick={() => setFilter('')}>
+          Clear filter
+        </button>
+      </div>
+      {filteredItems.length > 0 ? (
+        <List items={filteredItems} />
+      ) : (
+        <p>No users match</p>
+      )}
+      <p>
+        <Link href="/">
+          <a>Go home</a>
+        </Link>
+      </p>
+    </Layout>
+  )
+}
 
 export const getStaticProps: GetStaticProps = async () => {
   // Example for including static props in a Next.js function component page.
