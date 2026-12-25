@@ -31,7 +31,11 @@ const WithStaticProps = ({ items }: Props) => {
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
         />
-        <button type="button" onClick={() => setFilter('')}>
+        <button
+          type="button"
+          onClick={() => setFilter('')}
+          style={{ border: '1px solid currentColor', padding: '0.25rem 0.5rem', background: 'transparent', cursor: 'pointer' }}
+        >
           Clear filter
         </button>
       </div>
