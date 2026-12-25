@@ -32,11 +32,19 @@ const WithStaticProps = ({ items }: Props) => {
           type="text"
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
+          style={{ border: '2px solid blue', padding: '0.25rem 0.5rem' }}
         />
-        <button type="button" onClick={() => setFilter('')}>
+        <button
+          type="button"
+          onClick={() => setFilter('')}
+          style={{ border: '2px solid blue', padding: '0.25rem 0.5rem' }}
+        >
           Clear filter
         </button>
       </div>
+      <p>
+        Showing {filteredItems.length} of {items.length} users
+      </p>
       <div>
         <button type="button" onClick={() => setShowCsv(true)}>
           Show as CSV
