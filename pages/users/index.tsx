@@ -6,6 +6,7 @@ import { User } from '../../interfaces'
 import { sampleUserData } from '../../utils/sample-data'
 import { filterUsersByName } from '../../utils/filter-users'
 import { sortUsersByName } from '../../utils/sort-users'
+import { usersToCsv } from '../../utils/users-csv'
 import Layout from '../../components/Layout'
 import List from '../../components/List'
 
@@ -16,6 +17,7 @@ type Props = {
 const WithStaticProps = ({ items }: Props) => {
   const [filter, setFilter] = useState('')
   const [sortByName, setSortByName] = useState(false)
+  const [showCsv, setShowCsv] = useState(false)
   const sortedItems = sortByName ? sortUsersByName(items) : items
   const filteredItems = filterUsersByName(sortedItems, filter)
 
@@ -43,6 +45,19 @@ const WithStaticProps = ({ items }: Props) => {
         >
           Sort by name
         </button>
+      </div>
+      <div>
+        <button type="button" onClick={() => setShowCsv(true)}>
+          Show as CSV
+        </button>
+        {showCsv && (
+          <textarea
+            readOnly
+            aria-label="Users CSV"
+            value={usersToCsv(filteredItems)}
+            rows={Math.max(2, filteredItems.length + 1)}
+          />
+        )}
       </div>
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
