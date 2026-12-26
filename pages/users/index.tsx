@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { User } from '../../interfaces'
 import { sampleUserData } from '../../utils/sample-data'
 import { filterUsersByName } from '../../utils/filter-users'
+import { sortUsersByName } from '../../utils/sort-users'
 import { usersToCsv } from '../../utils/users-csv'
 import Layout from '../../components/Layout'
 import List from '../../components/List'
@@ -15,8 +16,10 @@ type Props = {
 
 const WithStaticProps = ({ items }: Props) => {
   const [filter, setFilter] = useState('')
+  const [sortByName, setSortByName] = useState(false)
   const [showCsv, setShowCsv] = useState(false)
-  const filteredItems = filterUsersByName(items, filter)
+  const sortedItems = sortByName ? sortUsersByName(items) : items
+  const filteredItems = filterUsersByName(sortedItems, filter)
 
   return (
     <Layout title="Users List | Next.js + TypeScript Example">
@@ -35,6 +38,12 @@ const WithStaticProps = ({ items }: Props) => {
         />
         <button type="button" onClick={() => setFilter('')}>
           Clear filter
+        </button>
+        <button
+          type="button"
+          onClick={() => setSortByName(!sortByName)}
+        >
+          Sort by name
         </button>
       </div>
       <div>
