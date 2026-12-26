@@ -62,7 +62,7 @@ const WithStaticProps = ({ items }: Props) => {
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
       ) : (
-        <p>No users match</p>
+        <p>No user matches the filter.</p>
       )}
       <p>
         <Link href="/">
