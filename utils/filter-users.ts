@@ -1,9 +1,9 @@
 import type { User } from '../interfaces'
 
 export const filterUsersByName = (users: User[], filter: string): User[] => {
-  if (filter === '') {
+  const needle = filter.trim().toLowerCase()
+  if (needle === '') {
     return users
   }
-  const needle = filter.toLowerCase()
   return users.filter((user) => user.name.toLowerCase().includes(needle))
 }
