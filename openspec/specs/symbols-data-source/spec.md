@@ -18,3 +18,8 @@ The /symbols page SHALL show the line "The symbols come from the Atmos API." und
 - **GIVEN** the user opens the /symbols page
 - **WHEN** the page renders
 - **THEN** the page shows "The symbols come from the Atmos API." after the Symbols heading
+
+#### Scenario: Browser sees the line after the heading
+- **GIVEN** the /symbols route loads in the browser
+- **WHEN** the page finishes rendering
+- **THEN** the text "The symbols come from the Atmos API." appears after "Symbols"
