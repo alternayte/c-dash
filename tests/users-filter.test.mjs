@@ -11,14 +11,26 @@ const users = [
 ];
 
 test("an empty filter returns every user", () => {
-  assert.deepEqual(filterUsersByName(users, ""), users);
+  assert.deepEqual(
+    filterUsersByName(users, ""),
+    users
+  );
 });
 
 test("the filter matches a name substring ignoring case", () => {
-  assert.deepEqual(filterUsersByName(users, "car"), [{ id: 103, name: "Caroline" }]);
-  assert.deepEqual(filterUsersByName(users, "ALI"), [{ id: 101, name: "Alice" }]);
+  assert.deepEqual(
+    filterUsersByName(users, "car"),
+    [{ id: 103, name: "Caroline" }]
+  );
+  assert.deepEqual(
+    filterUsersByName(users, "ALI"),
+    [{ id: 101, name: "Alice" }]
+  );
 });
 
 test("the filter returns no users when no name matches", () => {
-  assert.deepEqual(filterUsersByName(users, "zzz"), []);
+  assert.deepEqual(
+    filterUsersByName(users, "zzz"),
+    []
+  );
 });
