@@ -11,3 +11,11 @@ test("the about page names the data source after the intro paragraph", () => {
   assert.notEqual(sourceNote, -1);
   assert.ok(sourceNote > intro);
 });
+
+test("the about page says the users data is sample data after the last line", () => {
+  const sampleData = source.indexOf("The users on the users page are sample data.");
+  const goHome = source.indexOf("Go home");
+  assert.notEqual(sampleData, -1);
+  assert.notEqual(goHome, -1);
+  assert.ok(sampleData > goHome);
+});

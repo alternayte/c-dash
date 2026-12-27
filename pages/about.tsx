@@ -28,6 +28,7 @@ const AboutPage = () => {
           <a>Go home</a>
         </Link>
       </p>
+      <p>The users on the users page are sample data.</p>
     </Layout>
   )
 }

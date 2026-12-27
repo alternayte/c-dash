@@ -1,0 +1,12 @@
+## Purpose
+
+The about page shows statements that describe the app and its data.
+
+## ADDED Requirements
+
+### Requirement: Sample data line on the about page
+The about page SHALL show the line 'The users on the users page are sample data.' as its last line.
+
+#### Scenario: About page shows the sample data line last
+- **GIVEN** the user opens the about page
+- **THEN** the last line of the page shows "The users on the users page are sample data."
