@@ -1,13 +1,15 @@
-import { NextApiRequest, NextApiResponse } from 'next'
+import type { NextApiRequest, NextApiResponse } from 'next'
 
 type Settings = { name: string; rows: number }
 
 let settings: Settings = { name: 'Alice Stone', rows: 10 }
 
-/** The two letters that stand for a person, such as AS for Alice Stone. */
+/** The letters that stand for a person, such as AS for Alice Stone or A for Alice. */
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/)
-  return (words[0][0] + words[1][0]).toUpperCase()
+  const first = words[0]?.[0] ?? ''
+  const second = words[1]?.[0] ?? ''
+  return (first + second).toUpperCase()
 }
 
 const handler = (req: NextApiRequest, res: NextApiResponse) => {
