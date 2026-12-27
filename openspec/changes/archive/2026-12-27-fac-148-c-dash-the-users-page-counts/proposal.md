@@ -4,7 +4,7 @@ Work item: https://linear.app/factoree-test/issue/FAC-148/c-dash-the-users-page-
 
 ## Why
 
-Users cannot see how many users the /users table shows, especially after a filter.
+The users page shows how many users the table counts, including the total when a filter is active.
 
 ## Requirements
 

@@ -30,10 +30,12 @@ const WithStaticProps = ({ items }: Props) => {
       </p>
       <p>You are currently on: /users</p>
       <div>
-        <label htmlFor="filter-by-name">Filter by name</label>
+        <span>Filter by name</span>
         <input
           id="filter-by-name"
+          name="filter-by-name"
           type="text"
+          aria-label="Filter by name"
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
         />
@@ -60,7 +62,9 @@ const WithStaticProps = ({ items }: Props) => {
           />
         )}
       </div>
-      <p>{formatUserCount(filteredItems.length)}</p>
+      <p>
+        {formatUserCount(filteredItems.length, filter ? items.length : undefined)}
+      </p>
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
       ) : (
