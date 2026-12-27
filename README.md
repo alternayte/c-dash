@@ -2,6 +2,16 @@
 
 This is a really simple project that shows the usage of Next.js with TypeScript.
 
+
+## Settings
+
+`/settings` holds the name of the user and the rows per page.
+
+- "Save settings" stores both values. After a save, the page shows "Settings saved."
+- A name can be one word or more.
+- "Use the default rows" sets the rows per page to 10.
+- "Show a tip" shows one tip about the users page.
+
 ## Deploy your own
 
 Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example) or preview live with [StackBlitz](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/with-typescript)
