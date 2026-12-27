@@ -12,5 +12,5 @@ export const usersToCsv = (users: User[]): string => {
   const rows = users.map(
     (user) => `${escapeCsvValue(user.id)},${escapeCsvValue(user.name)}`
   )
-  return ['id,name', ...rows].join('\n')
+  return ['ID,Name', ...rows].join('\n')
 }
