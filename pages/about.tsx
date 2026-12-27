@@ -9,6 +9,7 @@ const AboutPage = () => {
     <Layout title="About | Next.js + TypeScript Example">
       <h1>About</h1>
       <p>This is the about page</p>
+      <p>This app stores no personal data.</p>
       <p>The symbols come from the Atmos API.</p>
       <button
         type="button"
