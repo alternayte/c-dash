@@ -1,0 +1,33 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/graphql",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.operationName",
+          "equalTo": "CreateConfig"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*"
+    },
+    "jsonBody": {
+      "data": {
+        "createConfig": {
+          "id": "config-2",
+          "symbol": "BTCUSDT",
+          "enabled": false,
+          "exchange": "Binance",
+          "__typename": "Config"
+        }
+      }
+    }
+  }
+}

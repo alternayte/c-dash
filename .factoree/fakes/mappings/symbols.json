@@ -1,0 +1,68 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/graphql",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.operationName",
+          "equalTo": "GetSymbols"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*"
+    },
+    "jsonBody": {
+      "data": {
+        "symbols": [
+          {
+            "id": "symbol-ethusdt",
+            "symbol": "ETHUSDT",
+            "baseAsset": "ETH",
+            "quoteAsset": "USDT",
+            "status": "TRADING",
+            "__typename": "SymbolPair"
+          },
+          {
+            "id": "symbol-btcusdt",
+            "symbol": "BTCUSDT",
+            "baseAsset": "BTC",
+            "quoteAsset": "USDT",
+            "status": "TRADING",
+            "__typename": "SymbolPair"
+          },
+          {
+            "id": "symbol-solusdt",
+            "symbol": "SOLUSDT",
+            "baseAsset": "SOL",
+            "quoteAsset": "USDT",
+            "status": "TRADING",
+            "__typename": "SymbolPair"
+          },
+          {
+            "id": "symbol-adausdt",
+            "symbol": "ADAUSDT",
+            "baseAsset": "ADA",
+            "quoteAsset": "USDT",
+            "status": "TRADING",
+            "__typename": "SymbolPair"
+          },
+          {
+            "id": "symbol-bnbusdt",
+            "symbol": "BNBUSDT",
+            "baseAsset": "BNB",
+            "quoteAsset": "USDT",
+            "status": "TRADING",
+            "__typename": "SymbolPair"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/graphql",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.operationName",
+          "equalTo": "GetConfigs"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*"
+    },
+    "jsonBody": {
+      "data": {
+        "configs": [
+          {
+            "id": "config-1",
+            "symbol": "ETHUSDT",
+            "enabled": true,
+            "exchange": "Binance",
+            "quoteAmount": 100,
+            "__typename": "Config"
+          },
+          {
+            "id": "config-2",
+            "symbol": "BTCUSDT",
+            "enabled": false,
+            "exchange": "Binance",
+            "quoteAmount": 250,
+            "__typename": "Config"
+          }
+        ]
+      }
+    }
+  }
+}

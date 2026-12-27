@@ -1,0 +1,10 @@
+services:
+  fake-atmos:
+    image: wiremock/wiremock:3.9.1
+    command: ["--port", "8080", "--global-response-templating"]
+    labels:
+      factoree.fake: "Atmos GraphQL API"
+    ports:
+      - "4010:8080"
+    volumes:
+      - ./fakes/mappings:/home/wiremock/mappings:ro

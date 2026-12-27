@@ -104,6 +104,9 @@ bootstrap:
     - vuln.go.dev
 warm:
   command: 'npm run build'
+services:
+  compose: .factoree/compose.yaml
+  waitTimeoutSeconds: 60
 sandbox:
   allowedDomains:
     - registry.npmjs.org # opencode and npm ci
@@ -116,18 +119,20 @@ verify:
     - name: test
       run: 'npm test'
   coverage:
-    run: '$HOME/.local/bin/c8 --reporter=lcovonly node --test tests/*.test.mjs'
+    run: '$HOME/.local/bin/c8 --reporter=lcovonly node --test tests/*.test.mjs
+      tests/cases/*.test.mjs'
     report: coverage/lcov.info
   testReport:
     run: 'rm -f coverage/test-report.xml && mkdir -p coverage && node --test
       --test-reporter=junit --test-reporter-destination=coverage/test-report.xml
-      tests/*.test.mjs'
+      tests/*.test.mjs tests/cases/*.test.mjs'
     report: coverage/test-report.xml
 preview:
   # Factoree starts this in the check sprite and captures screenshots of visible changes. The
-  # implementer prompt does not name this command.
+  # implementer prompt does not name this command. The preview script points the Apollo client at
+  # the fake Atmos GraphQL API before next build inlines the NEXT_PUBLIC variables.
   enabled: true
-  command: 'npm run build && node node_modules/.bin/next start -H 0.0.0.0 -p 3000'
+  command: 'bash .factoree/preview.sh'
   readyUrl: 'http://localhost:3000/'
   timeoutSeconds: 600
 commits:

@@ -1,0 +1,58 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/graphql",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.operationName",
+          "equalTo": "GetCandles"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*"
+    },
+    "jsonBody": {
+      "data": {
+        "candles": [
+          {
+            "open": "2000",
+            "high": "2050",
+            "low": "1980",
+            "close": "2030",
+            "time": 1700000000000,
+            "baseVolume": "120.5",
+            "quoteVolume": "244500.0",
+            "__typename": "CandleOHLCV"
+          },
+          {
+            "open": "2030",
+            "high": "2100",
+            "low": "2010",
+            "close": "2080",
+            "time": 1700003600000,
+            "baseVolume": "150.25",
+            "quoteVolume": "310000.0",
+            "__typename": "CandleOHLCV"
+          },
+          {
+            "open": "2080",
+            "high": "2120",
+            "low": "2040",
+            "close": "2065",
+            "time": 1700007200000,
+            "baseVolume": "98.75",
+            "quoteVolume": "204000.0",
+            "__typename": "CandleOHLCV"
+          }
+        ]
+      }
+    }
+  }
+}

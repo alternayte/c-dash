@@ -1,0 +1,16 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "OPTIONS",
+    "urlPath": "/graphql"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+      "Access-Control-Allow-Headers": "content-type, apollo-require-preflight, x-apollo-operation-name, authorization",
+      "Access-Control-Max-Age": "3600"
+    }
+  }
+}
