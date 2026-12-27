@@ -1,6 +1,6 @@
 name: factoree
 version: 1
-description: A lean change. A proposal and spec deltas only.
+description: A lean change. A proposal and spec deltas, and nothing else.
 artifacts:
   - id: proposal
     generates: proposal.md
