@@ -32,3 +32,6 @@ preview:
   command: 'npm run build && npx next start -p 3000'
   readyUrl: 'http://localhost:3000/'
   timeoutSeconds: 600
+commits:
+  # A pull request title and its commit subject, such as "fix: sort the users by name (FAC-113)".
+  subject: '{type}: {title} ({key})'
