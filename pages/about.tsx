@@ -12,6 +12,7 @@ const AboutPage = () => {
       <p>This is the about page</p>
       <p>This app stores no personal data.</p>
       <p>The symbols come from the Atmos API.</p>
+      <p>The prices are examples.</p>
       <p>GraphQL address: {httpGraphqlUrl}</p>
       <button
         type="button"

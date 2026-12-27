@@ -12,6 +12,10 @@ test("the about page names the data source after the intro paragraph", () => {
   assert.ok(sourceNote > intro);
 });
 
+test("the about page says the prices are examples", () => {
+  assert.match(source, /<p>The prices are examples\.<\/p>/);
+});
+
 test("the about page says the users data is sample data after the last line", () => {
   const sampleData = source.indexOf("The users on the users page are sample data.");
   const goHome = source.indexOf("Go home");
