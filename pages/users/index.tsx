@@ -7,6 +7,7 @@ import { sampleUserData } from '../../utils/sample-data'
 import { filterUsersByName } from '../../utils/filter-users'
 import { sortUsersByName } from '../../utils/sort-users'
 import { usersToCsv } from '../../utils/users-csv'
+import { formatUserCount } from '../../utils/format-user-count'
 import Layout from '../../components/Layout'
 import List from '../../components/List'
 
@@ -59,6 +60,7 @@ const WithStaticProps = ({ items }: Props) => {
           />
         )}
       </div>
+      <p>{formatUserCount(filteredItems.length)}</p>
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
       ) : (
