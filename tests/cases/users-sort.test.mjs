@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { sortUsersByName } from "../utils/sort-users.ts";
+import { sortUsersByName } from "../../utils/sort-users.ts";
 
 const users = [
   { id: 104, name: "dave" },
@@ -37,7 +37,7 @@ test("sorting keeps the original order for equal names ignoring case", () => {
 
 test("the users page has a Sort by name button that toggles sorting", () => {
   const source = readFileSync(
-    new URL("../pages/users/index.tsx", import.meta.url),
+    new URL("../../pages/users/index.tsx", import.meta.url),
     "utf8"
   );
   assert.match(source, /Sort by name/);

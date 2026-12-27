@@ -22,3 +22,19 @@ test("the filter matches a name substring ignoring case", () => {
 test("the filter returns no users when no name matches", () => {
   assert.deepEqual(filterUsersByName(users, "zzz"), []);
 });
+
+test("the filter ignores spaces at the start and end", () => {
+  assert.deepEqual(filterUsersByName(users, " alice "), [{ id: 101, name: "Alice" }]);
+});
+
+test("a filter of only spaces returns every user", () => {
+  assert.deepEqual(filterUsersByName(users, "   "), users);
+});
+
+test("spaces between two words still count", () => {
+  const named = [
+    { id: 201, name: "Alice Bob" },
+    { id: 202, name: "Alice" },
+  ];
+  assert.deepEqual(filterUsersByName(named, "alice bob"), [{ id: 201, name: "Alice Bob" }]);
+});

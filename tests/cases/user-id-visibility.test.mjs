@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const listDetail = readFileSync(
-  new URL("../components/ListDetail.tsx", import.meta.url),
+  new URL("../../components/ListDetail.tsx", import.meta.url),
   "utf8"
 );
 
