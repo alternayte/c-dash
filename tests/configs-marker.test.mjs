@@ -7,11 +7,9 @@ const source = readFileSync(
   "utf8"
 );
 
-test("the configs page shows the marker as readable text", () => {
-  assert.match(
-    source,
-    /Start each config with\s*\{\s*'<!-- marker -->'\s*\}/
-  );
+test("the configs page says each config sets one bot", () => {
+  assert.match(source, /<p>Each config sets one bot\.<\/p>/);
+  assert.doesNotMatch(source, /Start each config with/);
 });
 
 test("the configs page keeps its Configs heading", () => {

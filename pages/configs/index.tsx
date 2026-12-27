@@ -13,7 +13,7 @@ const Configs = (props: Props) => {
   return (
     <SimpleSidebarLayout>
       <div>Configs</div>
-      <p>Start each config with {'<!-- marker -->'}</p>
+      <p>Each config sets one bot.</p>
       {loading ? <p>Loading...</p> : <pre>{JSON.stringify(data, null, 2)}</pre>}
     </SimpleSidebarLayout>
   );
