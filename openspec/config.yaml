@@ -1,0 +1,4 @@
+# docs: https://github.com/Fission-AI/OpenSpec
+# Factoree writes its own changes with the factoree schema. Add `context` and `rules`
+# (rules.specs, rules.proposal) here: Factoree's refiner follows them.
+schema: factoree

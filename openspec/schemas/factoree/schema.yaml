@@ -1,0 +1,45 @@
+name: factoree
+version: 1
+description: A lean change. A proposal and spec deltas, and nothing else.
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: The work item, why the change exists, and the requirement names it changes.
+    template: proposal.md
+    instruction: |
+      Name the work item and its link. Write one Why sentence. List each requirement the change adds, modifies or removes, per capability.
+      Write the Why sentence in at most 25 words. Write no other prose.
+    requires: []
+  - id: specs
+    generates: "specs/**/*.md"
+    description: The spec deltas of the change.
+    template: spec.md
+    instruction: |
+      Write ASD-STE100 prose: one statement per sentence, active voice, present tense, simple words.
+      A requirement statement is one sentence with SHALL or MUST, at most 25 words.
+      A scenario has at most 5 steps. Each step is one line of at most 20 words that starts with GIVEN, WHEN, THEN or AND.
+      Each scenario has a WHEN or GIVEN step and a THEN step.
+      A requirement has at most 4 scenarios.
+      No step repeats the requirement statement.
+      Do not use these words: robust, seamless, seamlessly, comprehensive, leverage, leverages, ensure that, ensures that, in order to, various, appropriate, appropriately, properly, effectively, efficiently, user-friendly, intuitive, best practices, state-of-the-art, cutting-edge, streamline, streamlined, holistic, utilize, utilizes, facilitate, facilitates, enhance, enhanced, etc.
+      A new capability starts with a Purpose section of one or two sentences.
+      A MODIFIED requirement holds the whole requirement, with every scenario it keeps.
+    requires:
+      - proposal
+  - id: design
+    generates: design.md
+    description: The design record. Optional.
+    template: design.md
+    instruction: |
+      Write design.md only when a decision, a non-goal or a risk needs a record. Otherwise write none.
+      Use only these sections, and omit an empty one: Context, Goals / Non-Goals, Decisions, Risks / Trade-offs.
+      Context lists the contracts, ADRs and specs the change follows. Each Decisions line says what was decided and why.
+      Each section holds at most 10 bullet lines. Write each line as one sentence.
+      Write ASD-STE100 prose: one statement per sentence, active voice, present tense, simple words.
+      Do not use these words: robust, seamless, seamlessly, comprehensive, leverage, leverages, ensure that, ensures that, in order to, various, appropriate, appropriately, properly, effectively, efficiently, user-friendly, intuitive, best practices, state-of-the-art, cutting-edge, streamline, streamlined, holistic, utilize, utilizes, facilitate, facilitates, enhance, enhanced, etc.
+      Do not restate the proposal or the specs.
+    requires:
+      - proposal
+apply:
+  requires: [specs]
+  instruction: Build the requirements of the spec deltas.

@@ -9,27 +9,125 @@ bootstrap:
   # Factoree sandbox image on Kiln already holds opencode, so the install is skipped there.
   # The bootstrap runs again in every sandbox forked from the warm snapshot. npm ci deletes
   # node_modules, so it runs only when package-lock.json differs from the snapshot's.
-  command: 'if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && (cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs); fi && h=$(sha256sum package-lock.json | cut -c1-64) && { [ "$(cat node_modules/.lock-sha 2>/dev/null)" = "$h" ] || { npm ci --no-audit --no-fund && echo "$h" > node_modules/.lock-sha; }; }'
-agents:
-  implementer: opencode
-  validator: opencode
-  reviewer: opencode
+  command: 'mise install && if ! command -v opencode >/dev/null; then npm install
+    -g --prefix "$HOME/.local" opencode-ai && (cd
+    "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs); fi &&
+    { [ -x "$HOME/.local/bin/c8" ] || npm install -g --prefix "$HOME/.local"
+    --no-audit --no-fund c8; } && h=$(sha256sum package-lock.json | cut -c1-64)
+    && { [ "$(cat node_modules/.lock-sha 2>/dev/null)" = "$h" ] || { npm ci
+    --no-audit --no-fund && echo "$h" > node_modules/.lock-sha; }; }'
+  keyFiles:
+    - .factoree/mise.toml
+    - package.json
+    - package-lock.json
+  allowedDomains:
+    - "*.data.mcr.microsoft.com"
+    - "*.quay.io"
+    - aka.ms
+    - api.adoptium.net
+    - api.nuget.org
+    - astral.sh
+    - auth.docker.io
+    - binaries.prisma.sh
+    - builds.dotnet.microsoft.com
+    - bun.sh
+    - cache-redirector.jetbrains.com
+    - cache.ruby-lang.org
+    - cdn.azul.com
+    - cdn.functions.azure.com
+    - cdn.playwright.dev
+    - ci.dot.net
+    - codeload.github.com
+    - conda.anaconda.org
+    - corretto.aws
+    - crates.io
+    - deno.land
+    - dl.deno.land
+    - dl.google.com
+    - dot.net
+    - dotnetcli.azureedge.net
+    - dotnetcli.blob.core.windows.net
+    - download.cypress.io
+    - download.java.net
+    - download.jetbrains.com
+    - download.visualstudio.microsoft.com
+    - downloads.gradle.org
+    - files.pythonhosted.org
+    - gcr.io
+    - getcomposer.org
+    - ghcr.io
+    - github.com
+    - globalcdn.nuget.org
+    - go.dev
+    - golang.org
+    - index.crates.io
+    - index.rubygems.org
+    - install.python-poetry.org
+    - jsr.io
+    - maven.google.com
+    - mcr.microsoft.com
+    - mise-java.jdx.dev
+    - mise-versions.jdx.dev
+    - mise.jdx.dev
+    - nodejs.org
+    - npm.jsr.io
+    - objects.githubusercontent.com
+    - pkg-containers.githubusercontent.com
+    - playwright.azureedge.net
+    - playwright.download.prss.microsoft.com
+    - plugins-artifacts.gradle.org
+    - plugins.gradle.org
+    - production.cloudflare.docker.com
+    - production.cloudfront.docker.com
+    - proxy.golang.org
+    - public.ecr.aws
+    - pypi.org
+    - quay.io
+    - raw.githubusercontent.com
+    - registry-1.docker.io
+    - registry.npmjs.org
+    - registry.yarnpkg.com
+    - release-assets.githubusercontent.com
+    - releases.astral.sh
+    - repo.anaconda.com
+    - repo.maven.apache.org
+    - repo.packagist.org
+    - repo.yarnpkg.com
+    - repo1.maven.org
+    - rubygems.org
+    - services.gradle.org
+    - sh.rustup.rs
+    - static.crates.io
+    - static.rust-lang.org
+    - sum.golang.org
+    - tuf-repo-cdn.sigstore.dev
+    - vuln.go.dev
+warm:
+  command: 'npm run build'
 sandbox:
   allowedDomains:
     - registry.npmjs.org # opencode and npm ci
-    - api.deepseek.com   # the model API (DeepSeek, set by the worker)
-    - models.dev         # the opencode model list
+    - api.deepseek.com # the model API (DeepSeek, set by the worker)
+    - models.dev # the opencode model list
 verify:
   commands:
-    - name: type-check
+    - name: build
       run: 'npm run type-check'
     - name: test
       run: 'npm test'
+  coverage:
+    run: '$HOME/.local/bin/c8 --reporter=lcovonly node --test tests/*.test.mjs'
+    report: coverage/lcov.info
+  testReport:
+    run: 'rm -f coverage/test-report.xml && mkdir -p coverage && node --test
+      --test-reporter=junit --test-reporter-destination=coverage/test-report.xml
+      tests/*.test.mjs'
+    report: coverage/test-report.xml
 preview:
   # Factoree starts this in the check sprite and captures screenshots of visible changes. The
   # implementer prompt does not name this command.
   enabled: true
-  command: 'npm run build && npx next start -p 3000'
+  command: 'npm run build && node node_modules/.bin/next start -H 0.0.0.0 -p 3000'
   readyUrl: 'http://localhost:3000/'
   timeoutSeconds: 600
 commits:
