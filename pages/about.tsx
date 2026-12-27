@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Layout from '../components/Layout'
+import { httpGraphqlUrl } from '../lib/apollo-client'
 
 const AboutPage = () => {
   const [showDetails, setShowDetails] = useState(false)
@@ -11,6 +12,7 @@ const AboutPage = () => {
       <p>This is the about page</p>
       <p>This app stores no personal data.</p>
       <p>The symbols come from the Atmos API.</p>
+      <p>GraphQL address: {httpGraphqlUrl}</p>
       <button
         type="button"
         onClick={() => setShowDetails((show) => !show)}

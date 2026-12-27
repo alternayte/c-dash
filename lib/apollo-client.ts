@@ -4,7 +4,7 @@ import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
 import { createClient } from 'graphql-ws';
 
 const isDev = process.env.NODE_ENV === 'development';
-const httpGraphqlUrl =
+export const httpGraphqlUrl =
   process.env.NEXT_PUBLIC_ATMOS_GRAPHQL_URL ||
   (isDev ? 'http://localhost:3001/graphql' : 'https://api.atmosbot.com/graphql');
 const wsGraphqlUrl =
