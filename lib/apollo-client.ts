@@ -4,8 +4,14 @@ import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
 import { createClient } from 'graphql-ws';
 
 const isDev = process.env.NODE_ENV === 'development';
+const httpGraphqlUrl =
+  process.env.NEXT_PUBLIC_ATMOS_GRAPHQL_URL ||
+  (isDev ? 'http://localhost:3001/graphql' : 'https://api.atmosbot.com/graphql');
+const wsGraphqlUrl =
+  process.env.NEXT_PUBLIC_ATMOS_GRAPHQL_WS_URL ||
+  (isDev ? 'ws://localhost:3001/graphql' : 'wss://api.atmosbot.com/graphql');
 const httpLink = new HttpLink({
-  uri: isDev ? 'http://localhost:3001/graphql' : 'https://api.atmosbot.com/graphql',
+  uri: httpGraphqlUrl,
 });
 let splitLink = null;
 
@@ -14,7 +20,7 @@ const isBrowser = typeof window !== 'undefined';
 if (isBrowser) {
   const wsLink = new GraphQLWsLink(
     createClient({
-      url: isDev ? 'ws://localhost:3001/graphql' : 'wss://api.atmosbot.com/graphql',
+      url: wsGraphqlUrl,
     })
   );
 
