@@ -7,7 +7,7 @@ const TIPS = [
 ]
 
 const handler = (_req: NextApiRequest, res: NextApiResponse) => {
-  const tip = TIPS[Math.floor(Math.random() * 4)]
+  const tip = TIPS[Math.floor(Math.random() * TIPS.length)]
   res.status(200).json({ tip: tip.trim() })
 }
 
