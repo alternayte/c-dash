@@ -13,6 +13,7 @@ const initials = (name: string) => {
 const handler = (req: NextApiRequest, res: NextApiResponse) => {
   if (req.method === 'PUT') {
     const next = { ...settings, ...req.body }
+    if (!next.name) next.name = settings.name
     const body = { ...next, initials: initials(next.name) }
     settings = next
     res.status(200).json(body)
