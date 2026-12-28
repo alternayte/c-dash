@@ -9,6 +9,7 @@ This is a really simple project that shows the usage of Next.js with TypeScript.
 
 - "Save settings" stores both values. After a save, the page shows "Settings saved."
 - A name can be one word or more.
+- The rows per page can be any whole number from 1 to 100.
 - "Use the default rows" sets the rows per page to 10.
 - "Show a tip" shows one tip about the users page.
 
