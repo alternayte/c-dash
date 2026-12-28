@@ -50,8 +50,8 @@ const WithStaticProps = ({ items }: Props) => {
         </button>
       </div>
       <div>
-        <button type="button" onClick={() => setShowCsv(true)}>
-          Show as CSV
+        <button type="button" onClick={() => setShowCsv(!showCsv)}>
+          {showCsv ? 'Hide the CSV' : 'Show as CSV'}
         </button>
         {showCsv && (
           <textarea
