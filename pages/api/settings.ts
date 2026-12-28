@@ -16,10 +16,12 @@ const DENSITIES = [
   { upTo: 10, label: 'comfortable' },
   { upTo: 25, label: 'normal' },
   { upTo: 50, label: 'compact' },
+  { upTo: 100, label: 'dense' },
 ]
 
 /** The table density that fits the number of rows. */
-const density = (rows: number) => DENSITIES.find((entry) => rows <= entry.upTo)!.label
+const density = (rows: number) =>
+  (DENSITIES.find((entry) => rows <= entry.upTo) ?? DENSITIES[DENSITIES.length - 1]).label
 
 const handler = (req: NextApiRequest, res: NextApiResponse) => {
   if (req.method === 'PUT') {
