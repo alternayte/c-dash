@@ -12,15 +12,24 @@ const initials = (name: string) => {
   return (first + second).toUpperCase()
 }
 
+const DENSITIES = [
+  { upTo: 10, label: 'comfortable' },
+  { upTo: 25, label: 'normal' },
+  { upTo: 50, label: 'compact' },
+]
+
+/** The table density that fits the number of rows. */
+const density = (rows: number) => DENSITIES.find((entry) => rows <= entry.upTo)!.label
+
 const handler = (req: NextApiRequest, res: NextApiResponse) => {
   if (req.method === 'PUT') {
     const next = { ...settings, ...req.body }
-    const body = { ...next, initials: initials(next.name) }
+    const body = { ...next, initials: initials(next.name), density: density(next.rows) }
     settings = next
     res.status(200).json(body)
     return
   }
-  res.status(200).json({ ...settings, initials: initials(settings.name) })
+  res.status(200).json({ ...settings, initials: initials(settings.name), density: density(settings.rows) })
 }
 
 export default handler
