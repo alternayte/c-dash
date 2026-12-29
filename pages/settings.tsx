@@ -41,6 +41,7 @@ const SettingsPage = () => {
   return (
     <Layout title="Settings | c-dash">
       <h1>Settings</h1>
+      <p>The values go back to the defaults when the server restarts.</p>
       <div>
         <label htmlFor="settings-name">Name</label>
         <input id="settings-name" type="text" value={name} onChange={(event) => setName(event.target.value)} />
