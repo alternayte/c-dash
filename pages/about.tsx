@@ -1,11 +1,28 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Layout from '../components/Layout'
 import { httpGraphqlUrl } from '../lib/apollo-client'
 
+// The time zone of the office. A browser that does not know the first name uses the second one.
+const OFFICE_TIME_ZONES = ['Europe/Greater_London', 'Europe/London']
+
+const officeTime = () => {
+  for (const timeZone of OFFICE_TIME_ZONES) {
+    try {
+      return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' }).format(new Date())
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  return ''
+}
+
 const AboutPage = () => {
   const [showDetails, setShowDetails] = useState(false)
   const [team, setTeam] = useState('')
+  const [time, setTime] = useState('')
+
+  useEffect(() => setTime(officeTime()), [])
 
   const loadTeam = async () => {
     const response = await fetch('/api/office')
@@ -24,6 +41,7 @@ const AboutPage = () => {
         Show who answers the phone
       </button>
       <p>{team}</p>
+      <p>Time at the office: {time}</p>
       <p>GraphQL address: {httpGraphqlUrl}</p>
       <button
         type="button"
