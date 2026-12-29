@@ -65,6 +65,7 @@ const WithStaticProps = ({ items }: Props) => {
       <p>
         {formatUserCount(filteredItems.length, filter ? items.length : undefined)}
       </p>
+      <p>Ask The platform team for access.</p>
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
       ) : (
