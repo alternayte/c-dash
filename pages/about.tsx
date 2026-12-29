@@ -5,6 +5,12 @@ import { httpGraphqlUrl } from '../lib/apollo-client'
 
 const AboutPage = () => {
   const [showDetails, setShowDetails] = useState(false)
+  const [team, setTeam] = useState('')
+
+  const loadTeam = async () => {
+    const response = await fetch('/api/office')
+    setTeam(response.ok ? (await response.json()).team : 'Not known')
+  }
 
   return (
     <Layout title="About | Next.js + TypeScript Example">
@@ -14,6 +20,10 @@ const AboutPage = () => {
       <p>This app sets no cookies.</p>
       <p>The symbols come from the Atmos API.</p>
       <p>The prices are examples.</p>
+      <button type="button" onClick={loadTeam}>
+        Show who answers the phone
+      </button>
+      <p>{team}</p>
       <p>GraphQL address: {httpGraphqlUrl}</p>
       <button
         type="button"
