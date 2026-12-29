@@ -8,6 +8,7 @@ const Symbols = (props: Props) => {
     <>
       <div>Symbols</div>
       <SymbolsList />
+      <p>Report a wrong price to nate@example.com.</p>
     </>
   );
 };
