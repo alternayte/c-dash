@@ -30,7 +30,7 @@ const SettingsPage = () => {
   const useDefaults = () => {
     setRows('10')
     setMessage('')
-    document.getElementById('rows-preview')!.focus()
+    document.getElementById('settings-rows')?.focus()
   }
 
   const loadTip = async () => {
