@@ -6,13 +6,6 @@ The about page shows statements that describe the app and its data.
 
 ## Requirements
 
-### Requirement: Sample data line on the about page
-The about page SHALL show the line 'The users on the users page are sample data.' as its last line.
-
-#### Scenario: About page shows the sample data line last
-- **GIVEN** the user opens the about page
-- **THEN** the last line of the page shows "The users on the users page are sample data."
-
 ### Requirement: Prices are examples line on the about page
 The about page SHALL show the line 'The prices are examples.'
 
@@ -37,3 +30,18 @@ The about page SHALL show the support phone number in one line as 'Support: +44 
 #### Scenario: About page shows the support phone line
 - **GIVEN** the user opens the about page
 - **THEN** the page shows the line "Support: +44 20 7946 0000"
+
+### Requirement: Office opening hours line on the about page
+The about page SHALL show the line 'The office is open from 09:00 to 17:00.' as its last line.
+
+#### Scenario: About page shows the opening hours line last
+- **GIVEN** the user opens the about page
+- **THEN** the last line of the page shows "The office is open from 09:00 to 17:00."
+
+### Requirement: Sample data line before the opening hours line
+The about page SHALL show the sample data line before the opening hours line.
+
+#### Scenario: About page shows sample data before opening hours
+- **GIVEN** the user opens the about page
+- **THEN** the page shows "The users on the users page are sample data."
+- **AND** the page shows "The office is open from 09:00 to 17:00." after it

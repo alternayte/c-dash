@@ -32,6 +32,7 @@ const AboutPage = () => {
       </p>
       <p>Support: +44 20 7946 0000</p>
       <p>The users on the users page are sample data.</p>
+      <p>The office is open from 09:00 to 17:00.</p>
     </Layout>
   )
 }
