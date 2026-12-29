@@ -12,6 +12,7 @@
 ## Goals / Non-Goals
 
 - Goal: c-dash: an API route returns the version of the app Repository: alternayte/c-dash Add the route `GET /api/version`. It answers 200 with the JSON `{"version":"1.0.0"}`.
+- Non-goal: docs/api.md names every API route under pages/api
 
 ## Decisions
 

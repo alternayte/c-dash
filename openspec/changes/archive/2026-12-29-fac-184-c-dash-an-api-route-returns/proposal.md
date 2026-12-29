@@ -4,7 +4,7 @@ Work item: https://linear.app/factoree-test/issue/FAC-184/c-dash-an-api-route-re
 
 ## Why
 
-The app needs an API route that reports its version to callers.
+Callers can read the app version from the API route.
 
 ## Requirements
 
