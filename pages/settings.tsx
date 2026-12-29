@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
+import Fact from '../components/Fact'
 import Layout from '../components/Layout'
 
 const SettingsPage = () => {
@@ -57,6 +58,7 @@ const SettingsPage = () => {
         Use the default rows
       </button>
       <p role="status">{message}</p>
+      <Fact label="Show the next backup" route="/api/backup" />
       <h2>Tip</h2>
       <button type="button" onClick={loadTip}>
         Show a tip

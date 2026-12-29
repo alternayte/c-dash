@@ -12,10 +12,17 @@ This is a really simple project that shows the usage of Next.js with TypeScript.
 - The rows per page can be any whole number from 1 to 100.
 - "Use the default rows" sets the rows per page to 10.
 - "Show a tip" shows one tip about the users page.
+- When a person clears the name and saves, the page keeps the old name and shows “A name is needed” (see [the settings route](docs/api.md)) above the form.
 
 ## Users
 
 `/users` lists the sample users, each with a link to a page of its own, and it says above the list how many users it shows, so that a person who filters the list by name sees at once that the filter works, and the CSV that the page offers on demand holds one line for each shown user with the ID, the name and the email address of that user, in that order, with one header line on top.
+
+When the filter matches nobody, the page shows “Nobody here” (see [the users route](docs/api.md)) and a button that clears the filter.
+
+## About
+
+`/about` shows the time at the office as “It is 14:05 at the office” (see [the office route](docs/api.md)) and no other clock.
 
 ## Deploy your own
 

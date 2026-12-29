@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Fact from '../components/Fact'
 import Layout from '../components/Layout'
 import { httpGraphqlUrl } from '../lib/apollo-client'
 
@@ -41,6 +42,7 @@ const AboutPage = () => {
         Show who answers the phone
       </button>
       <p>{team}</p>
+      <Fact label="Show where to park" route="/api/parking" />
       <p>Time at the office: {time}</p>
       <p>GraphQL address: {httpGraphqlUrl}</p>
       <button

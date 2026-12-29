@@ -1,7 +1,11 @@
 # API routes
 
+- `/api/backup`: the day of the next backup.
+- `/api/contact`: the team that owns the user list.
 - `/api/health`: the health of the app.
+- `/api/import`: the source of the user list.
 - `/api/office`: the team that answers the phone.
+- `/api/parking`: the place to park.
 - `/api/settings`: the settings of the server, to read and to save.
 - `/api/tip`: one tip.
 - `/api/users`: the sample users.
