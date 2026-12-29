@@ -8,6 +8,7 @@ import { filterUsersByName } from '../../utils/filter-users'
 import { sortUsersByName } from '../../utils/sort-users'
 import { usersToCsv } from '../../utils/users-csv'
 import { formatUserCount } from '../../utils/format-user-count'
+import Fact from '../../components/Fact'
 import Layout from '../../components/Layout'
 import List from '../../components/List'
 
@@ -67,6 +68,8 @@ const WithStaticProps = ({ items }: Props) => {
       </p>
       <p>Ask The platform team for access.</p>
       <p>Use Sort by name to order the list.</p>
+      <Fact label="Show the source of the list" route="/api/import" />
+      <Fact label="Show who owns the list" route="/api/contact" />
       {filteredItems.length > 0 ? (
         <List items={filteredItems} />
       ) : (
