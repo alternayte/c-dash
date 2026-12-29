@@ -1,16 +1,14 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { sampleUserData } from '../../../utils/sample-data'
 
-const handler = (_req: NextApiRequest, res: NextApiResponse) => {
-  try {
-    if (!Array.isArray(sampleUserData)) {
-      throw new Error('Cannot find user data')
-    }
+const GROUPS = ['Sales', 'Support']
 
-    res.status(200).json(sampleUserData)
-  } catch (err: any) {
-    res.status(500).json({ statusCode: 500, message: err.message })
-  }
+/** The group that welcomes a new user today. */
+const welcomeGroup = () => GROUPS[Math.floor(Math.random() * 3)].toUpperCase()
+
+const handler = (_req: NextApiRequest, res: NextApiResponse) => {
+  res.setHeader('x-welcome-group', welcomeGroup())
+  res.status(200).json(sampleUserData)
 }
 
 export default handler
