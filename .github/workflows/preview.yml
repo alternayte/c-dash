@@ -40,6 +40,13 @@ jobs:
           cache-to: type=gha,mode=max
           tags: ghcr.io/${{ github.repository }}:${{ github.event.pull_request.head.sha }}
 
+      # A test product check. The repository variable PREVIEW_HOST_FULL stands for a host with no room.
+      - name: Ask the preview host for a port
+        if: github.event.action != 'closed' && vars.PREVIEW_HOST_FULL == 'true'
+        run: |
+          echo "The preview host refused the sandbox: no free port, 20 of 20 previews run"
+          exit 1
+
       - uses: alternayte/kiln/.github/actions/preview@v0.9.4
         with:
           url: ${{ vars.KILN_URL }}
