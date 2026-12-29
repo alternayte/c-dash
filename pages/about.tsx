@@ -5,6 +5,12 @@ import { httpGraphqlUrl } from '../lib/apollo-client'
 
 const AboutPage = () => {
   const [showDetails, setShowDetails] = useState(false)
+  const [team, setTeam] = useState('')
+
+  const loadTeam = async () => {
+    const response = await fetch('/api/office')
+    setTeam(response.ok ? (await response.json()).team : 'Not known')
+  }
 
   return (
     <Layout title="About | Next.js + TypeScript Example">
@@ -33,6 +39,10 @@ const AboutPage = () => {
       <p>Support: +44 20 7946 0000</p>
       <p>The users on the users page are sample data.</p>
       <p>The office is open from 09:00 to 17:00.</p>
+      <button type="button" onClick={loadTeam}>
+        Show who answers the phone
+      </button>
+      <p>{team}</p>
     </Layout>
   )
 }
