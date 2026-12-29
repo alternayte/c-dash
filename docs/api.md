@@ -4,3 +4,4 @@
 - `/api/settings`: the settings of the server, to read and to save.
 - `/api/tip`: one tip.
 - `/api/users`: the sample users.
+- `/api/version`: the version of the app.
