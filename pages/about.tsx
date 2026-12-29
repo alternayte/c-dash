@@ -20,6 +20,10 @@ const AboutPage = () => {
       <p>This app sets no cookies.</p>
       <p>The symbols come from the Atmos API.</p>
       <p>The prices are examples.</p>
+      <button type="button" onClick={loadTeam}>
+        Show who answers the phone
+      </button>
+      <p>{team}</p>
       <p>GraphQL address: {httpGraphqlUrl}</p>
       <button
         type="button"
@@ -39,10 +43,6 @@ const AboutPage = () => {
       <p>Support: +44 20 7946 0000</p>
       <p>The users on the users page are sample data.</p>
       <p>The office is open from 09:00 to 17:00.</p>
-      <button type="button" onClick={loadTeam}>
-        Show who answers the phone
-      </button>
-      <p>{team}</p>
     </Layout>
   )
 }
