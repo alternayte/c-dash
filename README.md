@@ -13,6 +13,10 @@ This is a really simple project that shows the usage of Next.js with TypeScript.
 - "Use the default rows" sets the rows per page to 10.
 - "Show a tip" shows one tip about the users page.
 
+## Users
+
+`/users` lists the sample users, each with a link to a page of its own, and it says above the list how many users it shows, so that a person who filters the list by name sees at once that the filter works, and the CSV that the page offers on demand holds one line for each shown user with the ID, the name and the email address of that user, in that order, with one header line on top.
+
 ## Deploy your own
 
 Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example) or preview live with [StackBlitz](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/with-typescript)
