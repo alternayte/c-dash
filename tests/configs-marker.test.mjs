@@ -15,3 +15,10 @@ test("the configs page says each config sets one bot", () => {
 test("the configs page keeps its Configs heading", () => {
   assert.match(source, /<div>Configs<\/div>/);
 });
+
+test("the configs page has a Go home link to / at the end", () => {
+  assert.match(
+    source,
+    /<Link href="\/">\s*<a>Go home<\/a>\s*<\/Link>\s*<\/p>\s*<\/SimpleSidebarLayout>/
+  );
+});
