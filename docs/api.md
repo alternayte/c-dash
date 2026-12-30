@@ -20,3 +20,5 @@ The settings route keeps its values until the server restarts.
 The parking route is for the visitors of the office.
 
 The office route is for the About page.
+
+The contact route is for the users of the list.
