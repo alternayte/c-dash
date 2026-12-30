@@ -45,3 +45,10 @@ The about page SHALL show the sample data line before the opening hours line.
 - **GIVEN** the user opens the about page
 - **THEN** the page shows "The users on the users page are sample data."
 - **AND** the page shows "The office is open from 09:00 to 17:00." after it
+
+### Requirement: Sales phone line on the about page
+The about page SHALL show the sales phone number in one line as 'Sales: +44 20 7946 0000'.
+
+#### Scenario: About page shows the sales phone line
+- **GIVEN** the user opens the about page
+- **THEN** the page shows the line "Sales: +44 20 7946 0000"
