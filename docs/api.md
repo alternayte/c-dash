@@ -10,3 +10,5 @@
 - `/api/tip`: one tip.
 - `/api/users`: the sample users.
 - `/api/version`: the version of the app.
+
+The version route is for the monitoring of the app.
