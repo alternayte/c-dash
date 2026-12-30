@@ -7,8 +7,12 @@ const Fact = ({ label, route }: Props) => {
   const [text, setText] = useState('')
 
   const load = async () => {
-    const response = await fetch(route)
-    setText(response.ok ? (await response.json()).text : 'Not known')
+    try {
+      const response = await fetch(route)
+      setText(response.ok ? (await response.json()).text : 'Not known')
+    } catch {
+      setText('Not known')
+    }
   }
 
   return (
