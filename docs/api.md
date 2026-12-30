@@ -14,3 +14,5 @@
 The version route is for the monitoring of the app.
 
 The health route is for the monitoring of the app.
+
+The settings route keeps its values until the server restarts.
