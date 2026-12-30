@@ -2,6 +2,7 @@
   "private": true,
   "scripts": {
     "dev": "next",
+    "prebuild": "node scripts/page-rules.mjs",
     "build": "next build",
     "start": "next start",
     "type-check": "tsc",

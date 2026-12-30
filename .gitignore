@@ -35,3 +35,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# written by scripts/page-rules.mjs
+/docs/page-rules.md
