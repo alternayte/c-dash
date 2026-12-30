@@ -18,3 +18,5 @@ The health route is for the monitoring of the app.
 The settings route keeps its values until the server restarts.
 
 The parking route is for the visitors of the office.
+
+The office route is for the About page.
