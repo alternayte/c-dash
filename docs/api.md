@@ -12,3 +12,5 @@
 - `/api/version`: the version of the app.
 
 The version route is for the monitoring of the app.
+
+The health route is for the monitoring of the app.
