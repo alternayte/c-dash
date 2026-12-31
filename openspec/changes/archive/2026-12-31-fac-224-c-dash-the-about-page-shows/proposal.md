@@ -4,7 +4,7 @@ Work item: https://linear.app/factoree-test/issue/FAC-224/c-dash-the-about-page-
 
 ## Why
 
-The about page does not show the sales phone number.
+The about page must show the sales phone number line for visitors.
 
 ## Requirements
 

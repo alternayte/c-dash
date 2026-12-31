@@ -46,6 +46,13 @@ The about page SHALL show the sample data line before the opening hours line.
 - **THEN** the page shows "The users on the users page are sample data."
 - **AND** the page shows "The office is open from 09:00 to 17:00." after it
 
+### Requirement: Factoree retro line on the about page
+The about page SHALL show the line 'The Factoree retro reads the ended runs.'
+
+#### Scenario: About page shows the Factoree retro line
+- **GIVEN** the user opens the about page
+- **THEN** the about page shows "The Factoree retro reads the ended runs."
+
 ### Requirement: Sales phone line on the about page
 The about page SHALL show the sales phone number in one line as 'Sales: +44 20 7946 0000'.
 
