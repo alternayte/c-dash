@@ -24,6 +24,8 @@ When the filter matches nobody, the page shows “Nobody here” (see [the users
 
 `/about` shows the time at the office as “It is 14:05 at the office” (see [the office route](docs/api.md)) and no other clock.
 
+The page also says what the app stores, where the symbols come from and that the prices are examples. "Show details" shows one line about the app.
+
 ## Deploy your own
 
 Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example) or preview live with [StackBlitz](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/with-typescript)
