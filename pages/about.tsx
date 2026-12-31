@@ -60,6 +60,7 @@ const AboutPage = () => {
           <a>Go home</a>
         </Link>
       </p>
+      <p>Sales: +44 20 7946 0000</p>
       <p>Support: +44 20 7946 0000</p>
       <p>The Factoree retro reads the ended runs.</p>
       <p>The users on the users page are sample data.</p>
