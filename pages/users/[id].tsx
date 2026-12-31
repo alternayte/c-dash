@@ -1,4 +1,5 @@
 import { GetStaticProps, GetStaticPaths } from 'next'
+import Link from 'next/link'
 
 import { User } from '../../interfaces'
 import { sampleUserData } from '../../utils/sample-data'
@@ -28,6 +29,11 @@ const StaticPropsDetail = ({ item, errors }: Props) => {
       } | Next.js + TypeScript Example`}
     >
       {item && <ListDetail item={item} />}
+      <p>
+        <Link href="/">
+          <a>Back to the start</a>
+        </Link>
+      </p>
     </Layout>
   )
 }
