@@ -26,6 +26,7 @@ const density = (rows: number) =>
 const handler = (req: NextApiRequest, res: NextApiResponse) => {
   if (req.method === 'PUT') {
     const next = { ...settings, ...req.body }
+    if (typeof next.name !== 'string' || !next.name.trim()) next.name = settings.name
     const body = { ...next, initials: initials(next.name), density: density(next.rows) }
     settings = next
     res.status(200).json(body)
