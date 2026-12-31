@@ -47,6 +47,19 @@ The /settings page SHALL set the rows per page field to 10 without an error when
 - **AND** the page raises no error
 - **AND** the Rows per page field is visible
 
+### Requirement: Settings page needs a name
+The /settings page SHALL keep the old name and show "A name is needed" when a person saves an empty name.
+
+#### Scenario: Show the message for an empty name
+- **GIVEN** the user opens the /settings page
+- **WHEN** the user clears the Name field and clicks Save settings
+- **THEN** the page shows "A name is needed" above the form
+
+#### Scenario: Keep the old name for an empty name
+- **GIVEN** the user opens the /settings page
+- **WHEN** the user clears the Name field and clicks Save settings
+- **THEN** the Name field keeps the old name
+
 ### Requirement: Settings page shows the next backup
 The /settings page SHALL show the next backup day when the user clicks Show the next backup.
 

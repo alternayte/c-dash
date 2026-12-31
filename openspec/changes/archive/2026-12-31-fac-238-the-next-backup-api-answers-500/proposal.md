@@ -4,7 +4,7 @@ Work item: https://linear.app/factoree-test/issue/FAC-238/the-next-backup-api-an
 
 ## Why
 
-The backup route must answer 200 and the settings page must show the next backup day.
+The backup route must answer 200 with a backup day and the settings page must show it.
 
 ## Requirements
 
