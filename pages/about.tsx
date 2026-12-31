@@ -26,8 +26,13 @@ const AboutPage = () => {
   useEffect(() => setTime(officeTime()), [])
 
   const loadTeam = async () => {
-    const response = await fetch('/api/office')
-    setTeam(response.ok ? (await response.json()).team : 'Not known')
+    try {
+      const response = await fetch('/api/office')
+      setTeam(response.ok ? (await response.json()).team : 'Not known')
+    } catch {
+      // The support team answers when the page cannot reach the server.
+      setTeam('Support')
+    }
   }
 
   return (
