@@ -18,19 +18,19 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: github.event.action != 'closed'
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         if: github.event.action != 'closed'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: github.event.action != 'closed'
         with:
           context: .
