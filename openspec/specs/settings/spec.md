@@ -68,3 +68,12 @@ The /settings page SHALL show the next backup day when the user clicks Show the 
 - **WHEN** the user clicks Show the next backup
 - **THEN** the page shows the next backup day
 - **AND** the page does not show "Not known"
+
+### Requirement: Settings page opens when the settings request fails
+The /settings page SHALL show the Settings heading and raise no error when the settings request fails.
+
+#### Scenario: Open the settings page when the settings request fails
+- **GIVEN** the settings request answers 500
+- **WHEN** the user opens /settings
+- **THEN** the page shows the Settings heading
+- **AND** the page raises no error

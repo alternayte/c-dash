@@ -12,13 +12,30 @@ const SettingsPage = () => {
   const [tip, setTip] = useState('')
 
   useEffect(() => {
-    fetch('/api/settings')
-      .then((response) => response.json())
-      .then((settings) => {
+    let active = true
+    const load = async () => {
+      try {
+        const response = await fetch('/api/settings')
+        if (!response.ok) {
+          return
+        }
+        const settings = await response.json()
+        if (!active) {
+          return
+        }
         setName(settings.name)
         setSavedName(settings.name)
         setRows(String(settings.rows))
-      })
+      } catch {
+        if (active) {
+          setMessage('The settings could not be loaded')
+        }
+      }
+    }
+    load()
+    return () => {
+      active = false
+    }
   }, [])
 
   const save = async () => {
